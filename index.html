@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ocean City Seafood | Fresh Seafood Market - Silver Spring, MD</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0b1d3a;
+      --navy-light: #132d5e;
+      --coral: #d94f3b;
+      --coral-dark: #b8392a;
+      --cream: #faf8f5;
+      --cream-dark: #f0ece5;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --text: #2d2a26;
+      --text-light: #5c5650;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      background: var(--cream);
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(11,29,58,0.95);
+      transition: background 0.3s;
+    }
+    nav.scrolled { background: rgba(11,29,58,0.98); box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+    .nav-logo {
+      font-size: 1.3rem; font-weight: 700; color: var(--white);
+      text-decoration: none; letter-spacing: 0.5px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .nav-logo span { color: var(--coral); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.95rem;
+      font-weight: 500; transition: color 0.2s;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .nav-links a:hover { color: var(--coral); }
+    .nav-phone {
+      color: var(--coral); font-weight: 600; text-decoration: none; font-size: 0.95rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 2px; background: var(--white); transition: 0.3s;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative;
+      background: url('ocseafoood.avif') center/cover no-repeat;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(11,29,58,0.65);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 2rem; max-width: 800px; }
+    .hero-badge {
+      display: inline-block; padding: 0.4rem 1.2rem; border-radius: 50px;
+      background: rgba(217,79,59,0.2); border: 1px solid rgba(217,79,59,0.5);
+      color: #fca89d; font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem); font-weight: 700;
+      color: var(--white); line-height: 1.15; margin-bottom: 1.2rem;
+    }
+    .hero h1 span { color: var(--coral); }
+    .hero p {
+      font-size: 1.15rem; color: rgba(255,255,255,0.8); max-width: 550px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.9rem 2rem; border-radius: 6px; font-size: 1rem;
+      font-weight: 600; text-decoration: none; transition: all 0.25s; border: none; cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .btn-primary {
+      background: var(--coral); color: var(--white);
+    }
+    .btn-primary:hover { background: var(--coral-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(217,79,59,0.35); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .btn-outline:hover { border-color: var(--white); }
+
+    /* ---- SECTIONS ---- */
+    section { padding: 5rem 2rem; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header h2 {
+      font-size: 2.2rem; font-weight: 700; color: var(--navy); margin-bottom: 0.8rem;
+    }
+    .section-header p { color: var(--text-light); font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
+    .section-label {
+      display: inline-block; color: var(--coral); font-weight: 700;
+      font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* ---- ABOUT ---- */
+    .about { background: var(--cream); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      max-width: 1100px; margin: 0 auto; align-items: center;
+    }
+    .about-image {
+      aspect-ratio: 4/3; border-radius: 12px; overflow: hidden;
+      position: relative;
+    }
+    .about-image img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;
+    }
+    .stat {
+      padding: 1.2rem; background: var(--white); border-radius: 10px; text-align: center;
+      border: 1px solid var(--cream-dark);
+    }
+    .stat-number { font-size: 1.8rem; font-weight: 800; color: var(--navy); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .stat-label { font-size: 0.85rem; color: var(--text-light); margin-top: 0.2rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .about-text h2 { font-size: 2rem; font-weight: 700; color: var(--navy); margin-bottom: 1rem; }
+    .about-text p { color: var(--text-light); margin-bottom: 1rem; font-size: 1.05rem; }
+    .owner-quote {
+      margin-top: 1.5rem; padding: 1.2rem 1.5rem; background: var(--white);
+      border-left: 4px solid var(--coral); border-radius: 0 10px 10px 0;
+      font-style: italic; color: var(--text); font-size: 1rem;
+    }
+    .owner-quote cite {
+      display: block; margin-top: 0.5rem; font-style: normal; font-weight: 600;
+      color: var(--navy); font-size: 0.9rem;
+    }
+
+    /* ---- PHOTO STRIP ---- */
+    .photo-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+      padding: 0; overflow: hidden; max-height: 250px;
+    }
+    .photo-strip img {
+      width: 100%; height: 250px; object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .photo-strip img:hover { transform: scale(1.05); }
+
+    /* ---- PRODUCTS ---- */
+    .products { background: var(--cream); }
+    .product-tabs {
+      display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.6rem 1.5rem; border-radius: 50px; border: 2px solid var(--cream-dark);
+      background: var(--white); color: var(--text-light); font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; transition: all 0.3s;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--navy); color: var(--white); border-color: var(--navy);
+    }
+    .product-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .product-card {
+      background: var(--white); border-radius: 10px; padding: 1.5rem;
+      transition: all 0.25s; border: 1px solid var(--cream-dark);
+    }
+    .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+    .product-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .product-name {
+      font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .product-detail { font-size: 0.88rem; color: var(--text-light); margin-bottom: 0.8rem; }
+    .product-price {
+      display: inline-block; padding: 0.3rem 0.8rem; border-radius: 6px;
+      background: rgba(217,79,59,0.1); color: var(--coral);
+      font-weight: 700; font-size: 1.05rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* ---- SERVICES ---- */
+    .services { background: var(--white); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem; max-width: 1000px; margin: 0 auto;
+    }
+    .service-card {
+      text-align: center; padding: 0; border-radius: 12px;
+      overflow: hidden; background: var(--cream); transition: all 0.25s;
+    }
+    .service-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .service-img {
+      width: 100%; height: 180px; object-fit: cover;
+    }
+    .service-body { padding: 1.5rem; }
+    .service-title {
+      font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .service-desc { font-size: 0.95rem; color: var(--text-light); }
+
+    /* ---- TESTIMONIAL ---- */
+    .testimonial {
+      background: var(--navy); color: var(--white); text-align: center;
+      padding: 4rem 2rem;
+    }
+    .testimonial blockquote {
+      max-width: 700px; margin: 0 auto; font-size: 1.3rem;
+      font-style: italic; line-height: 1.7; color: rgba(255,255,255,0.9);
+    }
+    .testimonial cite {
+      display: block; margin-top: 1.2rem; font-style: normal;
+      color: var(--coral); font-weight: 600; font-size: 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .testimonial .stars {
+      color: var(--coral); font-size: 1.3rem; margin-bottom: 1rem;
+      letter-spacing: 4px;
+    }
+
+    /* ---- VISIT / LOCATION ---- */
+    .visit { background: var(--navy); color: var(--white); }
+    .visit .section-header h2 { color: var(--white); }
+    .visit .section-header p { color: rgba(255,255,255,0.6); }
+    .visit .section-label { color: var(--coral); }
+    .visit-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      max-width: 1000px; margin: 0 auto;
+    }
+    .visit-info h3 { font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--coral); }
+    .info-row {
+      display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start;
+    }
+    .info-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(217,79,59,0.15); display: flex; align-items: center;
+      justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .info-label {
+      font-size: 0.8rem; color: rgba(255,255,255,0.5); text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 0.2rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .info-value { font-size: 1.05rem; color: var(--white); }
+    .info-value a { color: var(--coral); text-decoration: none; }
+    .info-value a:hover { text-decoration: underline; }
+    .hours-table { width: 100%; }
+    .hours-table h3 { font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--coral); }
+    .hours-row {
+      display: flex; justify-content: space-between; padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .hours-day { color: rgba(255,255,255,0.7); }
+    .hours-time { font-weight: 600; }
+    .hours-row.today { color: var(--coral); }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: #060f1f; color: rgba(255,255,255,0.5); text-align: center;
+      padding: 2rem; font-size: 0.9rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    footer a { color: var(--coral); text-decoration: none; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-phone { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 100%; left: 0; right: 0; background: var(--navy);
+        padding: 1.5rem 2rem; gap: 1.2rem;
+      }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .visit-grid { grid-template-columns: 1fr; }
+      .photo-strip { grid-template-columns: 1fr 1fr; }
+      .photo-strip img { height: 180px; }
+      section { padding: 3.5rem 1.5rem; }
+    }
+
+    /* ---- ANIMATIONS (subtle only) ---- */
+    .fade-up {
+      opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Ocean City <span>Seafood</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#visit">Come Say Hi</a></li>
+    </ul>
+    <a href="tel:3015887553" class="nav-phone">&#9742; (301) 588-7553</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Your Neighborhood Seafood Market Since 1987</div>
+      <h1>The Freshest Catch in <span>Silver Spring</span></h1>
+      <p>We wake up early so you don't have to. Fresh fish, shrimp, crabs, and more &mdash; hand-picked daily and ready for your table tonight.</p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn btn-primary">See What's Fresh</a>
+        <a href="#visit" class="btn btn-outline">Come Say Hi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-grid fade-up">
+      <div class="about-image">
+        <img src="Untitled-1_edited_edited.avif" alt="Ocean City Seafood market">
+      </div>
+      <div class="about-text">
+        <span class="section-label">Our Story</span>
+        <h2>37 Years of Feeding This Community</h2>
+        <p>We started Ocean City Seafood back in 1987 with one simple idea: bring the freshest seafood we could find to our neighbors in Silver Spring. Not fancy, not pretentious &mdash; just really good fish at fair prices.</p>
+        <p>Three decades later, we're still here doing the same thing. Our regulars have become family, their kids are bringing their own kids now, and we still get excited every morning when the fresh catch comes in.</p>
+        <div class="owner-quote">
+          "We know our customers by name. That's how it should be. You're not just buying fish &mdash; you're part of the family."
+          <cite>&mdash; The Ocean City Seafood Family</cite>
+        </div>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-number">37+</div>
+            <div class="stat-label">Years in Business</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">Daily</div>
+            <div class="stat-label">Fresh Deliveries</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">Varieties Available</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">5&#9733;</div>
+            <div class="stat-label">Customer Rated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO STRIP -->
+  <div class="photo-strip">
+    <img src="https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?w=600&h=400&fit=crop" alt="Fresh fish on ice at a seafood market">
+    <img src="https://images.unsplash.com/photo-1565680018093-ebb6f40de948?w=600&h=400&fit=crop" alt="Fresh shrimp display">
+    <img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=600&h=400&fit=crop" alt="Salmon fillets">
+    <img src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=600&h=400&fit=crop" alt="Fresh crab">
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="section-header fade-up">
+      <span class="section-label">Today's Selection</span>
+      <h2>Fresh Off the Boat</h2>
+      <p>Prices change with the seasons &mdash; just like they should. Stop by for the full selection and the best deals.</p>
+    </div>
+
+    <div class="product-tabs fade-up">
+      <button class="tab-btn active" data-tab="all">All</button>
+      <button class="tab-btn" data-tab="fish">Fish</button>
+      <button class="tab-btn" data-tab="shrimp">Shrimp</button>
+      <button class="tab-btn" data-tab="shellfish">Shellfish &amp; Specialty</button>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- Fish -->
+      <div class="product-card fade-up" data-category="fish">
+        <div class="product-icon">&#129415;</div>
+        <div class="product-name">Wild Tilapia</div>
+        <div class="product-detail">Whole fish, USA sourced &mdash; great for grilling or frying up whole</div>
+        <div class="product-price">$3.99/lb</div>
+      </div>
+      <div class="product-card fade-up" data-category="fish">
+        <div class="product-icon">&#129415;</div>
+        <div class="product-name">Tilapia Fillets</div>
+        <div class="product-detail">Vacuum-packed, 7-9 oz portions &mdash; easy weeknight dinner</div>
+        <div class="product-price">$6.99/lb</div>
+      </div>
+      <div class="product-card fade-up" data-category="fish">
+        <div class="product-icon">&#127843;</div>
+        <div class="product-name">Atlantic Salmon Steaks</div>
+        <div class="product-detail">North Atlantic, bone-in &mdash; thick cuts perfect for the grill</div>
+        <div class="product-price">$12.99/lb</div>
+      </div>
+      <div class="product-card fade-up" data-category="fish">
+        <div class="product-icon">&#127843;</div>
+        <div class="product-name">Atlantic Salmon Fillets</div>
+        <div class="product-detail">North Atlantic, skin-on &mdash; our best seller, hands down</div>
+        <div class="product-price">$13.99/lb</div>
+      </div>
+      <div class="product-card fade-up" data-category="fish">
+        <div class="product-icon">&#127843;</div>
+        <div class="product-name">Sockeye Salmon Fillets</div>
+        <div class="product-detail">Wild Alaskan, vacuum-packed 1-1.75 lb &mdash; deep red, incredible flavor</div>
+        <div class="product-price">$24.99/lb</div>
+      </div>
+      <div class="product-card fade-up" data-category="fish">
+        <div class="product-icon">&#129415;</div>
+        <div class="product-name">Ocean Perch Fillets</div>
+        <div class="product-detail">Wild-caught, boneless &mdash; mild, flaky, kids love it</div>
+        <div class="product-price">$17.99/lb</div>
+      </div>
+
+      <!-- Shrimp -->
+      <div class="product-card fade-up" data-category="shrimp">
+        <div class="product-icon">&#129424;</div>
+        <div class="product-name">Colossal Shrimp</div>
+        <div class="product-detail">Atlantic, 13/15 count, head-off &mdash; big enough to impress anyone</div>
+        <div class="product-price">$13.99/lb</div>
+      </div>
+      <div class="product-card fade-up" data-category="shrimp">
+        <div class="product-icon">&#129424;</div>
+        <div class="product-name">Colossal Shrimp</div>
+        <div class="product-detail">Atlantic, 13/15 count, head-on &mdash; more flavor for your money</div>
+        <div class="product-price">$12.99/lb</div>
+      </div>
+      <div class="product-card fade-up" data-category="shrimp">
+        <div class="product-icon">&#129424;</div>
+        <div class="product-name">Black Tiger Shrimp</div>
+        <div class="product-detail">Gulf, colossal 13/15, head-off &mdash; sweet, firm, beautiful</div>
+        <div class="product-price">$15.99/lb</div>
+      </div>
+      <div class="product-card fade-up" data-category="shrimp">
+        <div class="product-icon">&#129424;</div>
+        <div class="product-name">XL Shrimp</div>
+        <div class="product-detail">Atlantic, 21/25 count &mdash; perfect for stir-fry or pasta</div>
+        <div class="product-price">$10.99/lb</div>
+      </div>
+      <div class="product-card fade-up" data-category="shrimp">
+        <div class="product-icon">&#129424;</div>
+        <div class="product-name">Medium Shrimp</div>
+        <div class="product-detail">Atlantic, 31/35 count &mdash; our everyday go-to, great value</div>
+        <div class="product-price">$9.99/lb</div>
+      </div>
+
+      <!-- Shellfish & Specialty -->
+      <div class="product-card fade-up" data-category="shellfish">
+        <div class="product-icon">&#129426;</div>
+        <div class="product-name">Bay Scallops</div>
+        <div class="product-detail">Frozen, sweet &amp; tender &mdash; toss 'em in butter, thank us later</div>
+        <div class="product-price">$11.99/lb</div>
+      </div>
+      <div class="product-card fade-up" data-category="shellfish">
+        <div class="product-icon">&#129426;</div>
+        <div class="product-name">Sea Scallops</div>
+        <div class="product-detail">X-Jumbo 10/20, dry-packed &mdash; restaurant quality, right at home</div>
+        <div class="product-price">$29.99/lb</div>
+      </div>
+      <div class="product-card fade-up" data-category="shellfish">
+        <div class="product-icon">&#129425;</div>
+        <div class="product-name">Mediterranean Octopus</div>
+        <div class="product-detail">Whole, imported &mdash; for the adventurous cook</div>
+        <div class="product-price">$9.99/lb</div>
+      </div>
+      <div class="product-card fade-up" data-category="shellfish">
+        <div class="product-icon">&#129408;</div>
+        <div class="product-name">Blue Crabs</div>
+        <div class="product-detail">Male, live, seasonal &mdash; Maryland tradition at its finest</div>
+        <div class="product-price">~$45/doz</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-header fade-up">
+      <span class="section-label">How We Help</span>
+      <h2>We Do the Hard Part</h2>
+      <p>Just tell us what you're making and we'll get it ready. No extra charge for the prep work.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <img class="service-img" src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=600&h=400&fit=crop" alt="Fish being filleted">
+        <div class="service-body">
+          <div class="service-title">Custom Filleting</div>
+          <div class="service-desc">Tell us how thick you want it, skin on or off &mdash; we'll cut it right in front of you. Takes two minutes.</div>
+        </div>
+      </div>
+      <div class="service-card fade-up">
+        <img class="service-img" src="https://images.unsplash.com/photo-1553659971-f01207815844?w=600&h=400&fit=crop" alt="Fresh seafood being prepared">
+        <div class="service-body">
+          <div class="service-title">Cleaning &amp; Prep</div>
+          <div class="service-desc">Scaling, gutting, deveining &mdash; we do the messy stuff. You walk out ready to cook.</div>
+        </div>
+      </div>
+      <div class="service-card fade-up">
+        <img class="service-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=400&fit=crop" alt="Beautifully prepared seafood dish">
+        <div class="service-body">
+          <div class="service-title">Ready to Cook</div>
+          <div class="service-desc">Short on time? We've got seasoned, prepped options you can throw straight on the pan. Dinner in 15 minutes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial">
+    <div class="fade-up">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>
+        "I've been coming here for 15 years. The fish is always fresh, the prices are honest, and the guys behind the counter remember what I ordered last time. You can't get that at a grocery store."
+      </blockquote>
+      <cite>&mdash; Marcus T., Silver Spring regular</cite>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="section-header fade-up">
+      <span class="section-label">Come See Us</span>
+      <h2>Come Say Hi</h2>
+      <p>We're right on Flower Ave with free parking out front. Swing by and see what's fresh today.</p>
+    </div>
+    <div class="visit-grid fade-up">
+      <div class="visit-info">
+        <h3>Find Us</h3>
+        <div class="info-row">
+          <div class="info-icon">&#128205;</div>
+          <div>
+            <div class="info-label">Address</div>
+            <div class="info-value">8745 Flower Ave<br>Silver Spring, MD 20901</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">&#9742;</div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value"><a href="tel:3015887553">(301) 588-7553</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">&#128664;</div>
+          <div>
+            <div class="info-label">Parking</div>
+            <div class="info-value">Free parking right out front</div>
+          </div>
+        </div>
+      </div>
+      <div class="hours-table">
+        <h3>Store Hours</h3>
+        <div class="hours-row" data-day="1">
+          <span class="hours-day">Monday</span>
+          <span class="hours-time">10:00 AM &ndash; 7:00 PM</span>
+        </div>
+        <div class="hours-row" data-day="2">
+          <span class="hours-day">Tuesday</span>
+          <span class="hours-time">10:00 AM &ndash; 7:00 PM</span>
+        </div>
+        <div class="hours-row" data-day="3">
+          <span class="hours-day">Wednesday</span>
+          <span class="hours-time">10:00 AM &ndash; 7:00 PM</span>
+        </div>
+        <div class="hours-row" data-day="4">
+          <span class="hours-day">Thursday</span>
+          <span class="hours-time">10:00 AM &ndash; 7:00 PM</span>
+        </div>
+        <div class="hours-row" data-day="5">
+          <span class="hours-day">Friday</span>
+          <span class="hours-time">10:00 AM &ndash; 7:00 PM</span>
+        </div>
+        <div class="hours-row" data-day="6">
+          <span class="hours-day">Saturday</span>
+          <span class="hours-time">10:00 AM &ndash; 7:00 PM</span>
+        </div>
+        <div class="hours-row" data-day="0">
+          <span class="hours-day">Sunday</span>
+          <span class="hours-time">10:00 AM &ndash; 4:00 PM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Ocean City Seafood. All rights reserved. | 8745 Flower Ave, Silver Spring, MD 20901 | <a href="tel:3015887553">(301) 588-7553</a></p>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu toggle
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+
+    // Product tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.product-card').forEach(card => {
+          card.style.display = (tab === 'all' || card.dataset.category === tab) ? '' : 'none';
+        });
+      });
+    });
+
+    // Highlight today's hours
+    const today = new Date().getDay();
+    document.querySelectorAll('.hours-row').forEach(row => {
+      if (parseInt(row.dataset.day) === today) row.classList.add('today');
+    });
+
+    // Scroll fade-in (subtle)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
